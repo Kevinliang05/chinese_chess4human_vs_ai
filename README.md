@@ -1,100 +1,64 @@
-# AI象棋对战游戏
+﻿# chinese_chess4human_vs_ai
 
-一个使用Python和Tkinter开发的中国象棋游戏，支持与AI对战�?
+一个基于 Python + Tkinter 的中国象棋（Human vs AI）项目。
 
-## 功能特�?
+## Version
 
-- 🎮 完整的中国象棋游戏规�?
-- 🤖 AI对手（通过大模型API�?
-- 🎨 图形化界面（Tkinter�?
-- ⚙️ 可配置的API设置
-- ↩️ 悔棋功能
-- 🔄 重新开始游�?
+Current version: `v0.1.0`
 
-## 项目结构
+## 项目简介
 
-```
-chessgame4ai/
-├── main.py              # 主程序入�?
-├── chess_engine.py      # 象棋引擎
-├── chess_ai.py          # AI模块
-├── config.py            # 配置管理
-├── requirements.txt     # 依赖�?
-└── config.json          # 配置文件（自动生成）
-```
+本项目实现了人机对战中国象棋。玩家执红先行，AI 执黑自动应对。项目适合用于体验象棋对战、学习棋类规则实现，以及练习大模型 API 接入。
 
-## 安装和运�?
+## 功能特点
 
-### Windows
+- 完整棋盘与棋子显示（Tkinter GUI）
+- 合法走子校验
+- 将军/将死判定
+- AI 自动走黑方
+- 支持悔棋与重新开始
+- AI 配置可在设置页保存到本地 `config.json`
+
+## 运行环境
+
+- Python 3.7+
+- 依赖见 `requirements.txt`
+
+## 快速开始
+
 ```bash
 pip install -r requirements.txt
 python main.py
 ```
 
-或双�?`run.bat`
+Windows 也可直接运行 `run.bat`，Linux/macOS 可运行 `bash run.sh`。
 
-### Linux/Mac
-```bash
-pip install -r requirements.txt
-python3 main.py
+## AI 配置（必须）
+
+使用 AI 功能前，用户必须自行配置：
+
+- `api_key`
+- `api_url`（base_url 地址）
+
+当前默认使用阿里百炼兼容接口，默认模型为：`qwen-max`。
+
+提示：未正确配置 `api_key` 和 `api_url` 时，AI 无法正常调用。
+
+## 项目结构
+
+```text
+chessgame4ai/
+├── main.py
+├── chess_engine.py
+├── chess_ai.py
+├── config.py
+├── requirements.txt
+├── run.bat
+├── run.sh
+└── README.md
 ```
-
-或运�?`bash run.sh`
-
-## 使用说明
-
-### 游戏规则
-
-- **红方先手**：玩家控制红�?
-- **黑方AI**：AI自动控制黑方
-- **棋子移动**：点击选中棋子，再点击目标位置移动
-
-### 配置AI
-
-1. 在右�?AI设置"面板中填入：
-   - **API Key**：你的大模型API密钥
-   - **API URL**：大模型API的请求地址
-
-2. 点击"保存设置"按钮
-
-3. 配置会自动保存到 `config.json`
-
-### 支持的大模型
-
-- OpenAI GPT系列
-- 其他兼容OpenAI API格式的大模型
-
-## 棋子规则
-
-| 棋子 | 红方 | 黑方 | 数量 | 规则 |
-|------|------|------|------|------|
-| �?| �?| �?| 2 | 直线移动 |
-| �?| �?| �?| 2 | 日字移动 |
-| �?| �?| �?| 2 | 斜线移动，不过河 |
-| �?| �?| �?| 2 | 宫内斜线移动 |
-| �?| �?| �?| 1 | 宫内移动 |
-| �?| �?| �?| 2 | 直线移动，隔子吃�?|
-| �?| �?| �?| 5 | 前进，过河后可横�?|
-
-## 游戏控制
-
-- **重新开�?*：开始新游戏
-- **悔棋**：撤销最后两�?
-
-## 技术栈
-
-- Python 3.7+
-- Tkinter（GUI�?
-- Requests（HTTP请求�?
-- JSON（配置）
 
 ## 注意事项
 
-1. 需要有效的大模型API密钥和URL
-2. 需要网络连接调用AI
-3. AI响应时间取决于网络和模型性能
-
-## Version
-
-Current version: v0.1.0
-
+- `config.json` 可能包含敏感信息（如 API Key），请勿上传到公开仓库。
+- 建议将 `__pycache__/`、`*.pyc`、`config.json` 加入 `.gitignore`。
